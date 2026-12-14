@@ -45,6 +45,11 @@ app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/students", require("./routes/studentRoutes"));
 app.use("/api/jobs", require("./routes/jobRoutes"));
 app.use("/api/resumes", require("./routes/resumeRoutes"));
+app.use("/api/dashboard", require("./routes/dashboardRoutes"));
+app.use("/api/skills", require("./routes/skillRoutes"));
+app.use("/api/interview", require("./routes/interviewRoutes"));
+app.use("/api/aptitude", require("./routes/aptitudeRoutes"));
+app.use("/api/assistant", require("./routes/assistantRoutes"));
 
 // Unknown API route → JSON 404 (instead of an HTML page)
 app.use((req, res) => {

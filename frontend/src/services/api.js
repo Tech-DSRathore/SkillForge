@@ -170,6 +170,88 @@ export const downloadResume = async (resumeId, fileName) => {
 };
 
 // =====================================
+// DASHBOARD
+// =====================================
+
+export const getDashboard = () => apiRequest("/api/dashboard");
+
+// =====================================
+// JOBS
+// =====================================
+
+const toQuery = (params = {}) => {
+  const q = new URLSearchParams();
+  Object.entries(params).forEach(([k, v]) => {
+    if (v !== undefined && v !== null && v !== "") q.append(k, v);
+  });
+  const text = q.toString();
+  return text ? `?${text}` : "";
+};
+
+export const getRecommendedJobs = (filters) =>
+  apiRequest(`/api/jobs/recommended${toQuery(filters)}`);
+
+export const getMyApplications = () => apiRequest("/api/jobs/my/applications");
+
+export const saveJob = (id) => apiRequest(`/api/jobs/${id}/save`, { method: "POST" });
+
+export const applyJob = (id) => apiRequest(`/api/jobs/${id}/apply`, { method: "POST" });
+
+export const removeSavedJob = (id) => apiRequest(`/api/jobs/${id}/save`, { method: "DELETE" });
+
+// =====================================
+// SKILL GAP
+// =====================================
+
+export const getRoles = () => apiRequest("/api/skills/roles");
+
+export const getSkillGap = (role) => apiRequest(`/api/skills/gap${toQuery({ role })}`);
+
+// =====================================
+// INTERVIEW PREPARATION
+// =====================================
+
+export const getInterviewQuestions = (category) =>
+  apiRequest(`/api/interview/questions${toQuery({ category })}`);
+
+export const setQuestionPracticed = (id, practiced) =>
+  apiRequest(`/api/interview/${id}/practiced`, { method: practiced ? "POST" : "DELETE" });
+
+// =====================================
+// APTITUDE
+// =====================================
+
+export const startAptitudeTest = (category, count) =>
+  apiRequest(`/api/aptitude/test${toQuery({ category, count })}`);
+
+export const submitAptitudeTest = (payload) =>
+  apiRequest("/api/aptitude/submit", { method: "POST", body: JSON.stringify(payload) });
+
+export const getAptitudeHistory = () => apiRequest("/api/aptitude/history");
+
+// =====================================
+// AI ASSISTANT
+// =====================================
+
+export const getAssistantInfo = () => apiRequest("/api/assistant/info");
+
+export const sendAssistantMessage = (message, history) =>
+  apiRequest("/api/assistant/chat", { method: "POST", body: JSON.stringify({ message, history }) });
+
+// =====================================
+// SETTINGS
+// =====================================
+
+export const changePassword = (currentPassword, newPassword) =>
+  apiRequest("/api/students/me/password", {
+    method: "PATCH",
+    body: JSON.stringify({ currentPassword, newPassword })
+  });
+
+export const deleteAccount = (password) =>
+  apiRequest("/api/students/me", { method: "DELETE", body: JSON.stringify({ password }) });
+
+// =====================================
 // LOGOUT
 // =====================================
 

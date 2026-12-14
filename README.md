@@ -1,6 +1,17 @@
 # SkillForge
 
-A career-development dashboard for students: sign up, upload a PDF resume, and get an **ATS score**, the **skills found** in it and **improvement suggestions**. Job listings are stored in MongoDB.
+A career-development platform for engineering students.
+
+| Feature | What it does |
+|---|---|
+| **Dashboard** | Live ATS score, job matches, skills count, preparation progress and a 5-step readiness checklist |
+| **Resume Analyzer** | Upload a PDF → ATS score out of 100, skills found, suggestions, history |
+| **Jobs & Internships** | Every job shows your **skill match %** (matched / missing skills); search, filter, save and apply |
+| **Skill Gap Analyzer** | Pick a role (Frontend, Backend, Full Stack, SDE, Data Analyst, ML) → readiness %, missing skills and a learning plan with free resources |
+| **Interview Preparation** | 36 questions in 6 topics (JS, React, Node, DB, OOP & DSA, HR) with model answers and progress tracking |
+| **Aptitude Practice** | Timed MCQ tests (Quantitative, Logical, Verbal); graded on the server, with explanations and history |
+| **AI Assistant** | Career chat that answers from your own data; uses Claude if `ANTHROPIC_API_KEY` is set, otherwise a built-in guide |
+| **Settings** | Profile, skills with levels, target roles, change password, delete account |
 
 **Stack:** React 19 + Vite (frontend) · Node.js + Express 5 + MongoDB/Mongoose (backend) · JWT auth · Multer + pdf-parse for resume reading
 
@@ -47,9 +58,21 @@ Open http://localhost:5173 → Register → Resume Analyzer → upload a PDF.
 | POST | `/api/resumes/upload` | ✔ | Upload PDF (field `resume`, max 5 MB) → ATS analysis |
 | GET | `/api/resumes` | ✔ | My resume history |
 | GET | `/api/resumes/download/:id` | ✔ | Download my uploaded resume |
+| GET | `/api/dashboard` | ✔ | All dashboard numbers in one request |
+| GET | `/api/jobs/recommended` | ✔ | Jobs with match %, sorted by best match |
+| POST / DELETE | `/api/jobs/:id/save`, `POST /api/jobs/:id/apply` | ✔ | Save / apply / remove |
+| GET | `/api/jobs/my/applications` | ✔ | My saved and applied jobs |
+| GET | `/api/skills/roles`, `/api/skills/gap?role=` | ✔ | Roles and skill-gap analysis |
+| GET / POST / DELETE | `/api/interview/questions`, `/api/interview/:id/practiced` | ✔ | Questions and progress |
+| GET / POST | `/api/aptitude/test`, `/api/aptitude/submit`, `/api/aptitude/history` | ✔ | Tests (answers hidden until submit) |
+| POST | `/api/assistant/chat` | ✔ | Career assistant |
+| PATCH / DELETE | `/api/students/me/password`, `/api/students/me` | ✔ | Change password, delete account |
 
 ## How the ATS score works
 `backend/utils/resumeAnalyzer.js` scores out of 100: contact details (15), standard sections (20), recognised skills (up to 25), experience (10), projects (10), education (10) and length (10). Skills are matched with word-boundary regular expressions so that, for example, "Java" is not found inside "JavaScript".
 
-## Roadmap
-Jobs page UI · Skill-gap analyzer · Interview preparation · Aptitude practice · AI assistant
+## Design notes (DSA used)
+- **Hash sets/maps** for O(1) skill matching (`utils/skills.js` normalises "React.js", "ReactJS" → `react`)
+- **Fisher–Yates shuffle** for random aptitude tests; answers are graded on the server so they can't be seen in the browser
+- **Debounced search** on the Jobs page (waits 350 ms after typing)
+- Weighted readiness score: core skills count double

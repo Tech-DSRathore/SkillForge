@@ -1,0 +1,1033 @@
+/* =====================================
+   SKILLFORGE – SHARED STYLES FOR FEATURE PAGES
+   (Jobs, Skill Gap, Interview, Aptitude, Assistant, Settings)
+===================================== */
+
+.sf-page {
+  width: 100%;
+  padding-top: 30px;
+  color: #222;
+}
+
+/* ---------- Page header ---------- */
+
+.sf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.sf-eyebrow {
+  color: var(--maroon);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.sf-header h1 {
+  margin: 8px 0 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--maroon);
+}
+
+.sf-header p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.sf-header-icon {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: var(--maroon);
+  background: #f4ebeb;
+  border-left: 4px solid var(--gold);
+}
+
+/* ---------- Cards & layout ---------- */
+
+.sf-card {
+  background: #fff;
+  border: 1px solid #e5e5e2;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.sf-card h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.sf-card-sub {
+  margin: 0 0 16px;
+  color: #888;
+  font-size: 12px;
+}
+
+.sf-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.sf-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.sf-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sf-spacer {
+  flex: 1;
+}
+
+.sf-muted {
+  color: #888;
+  font-size: 12px;
+}
+
+.sf-error {
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  background: #fdecea;
+  border-left: 4px solid #c0392b;
+  color: #9b2c22;
+  font-size: 13px;
+}
+
+.sf-success {
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  background: #e8f3ec;
+  border-left: 4px solid #22744a;
+  color: #1c5e3c;
+  font-size: 13px;
+}
+
+.sf-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #888;
+  font-size: 13px;
+}
+
+.sf-empty svg {
+  color: var(--maroon);
+  margin-bottom: 10px;
+}
+
+.sf-loading {
+  padding: 40px;
+  text-align: center;
+  color: #888;
+  font-size: 13px;
+}
+
+/* ---------- Forms ---------- */
+
+.sf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #444;
+}
+
+.sf-input,
+.sf-field input,
+.sf-field select,
+.sf-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d6d6d6;
+  background: #fff;
+  font-size: 13px;
+  font-family: inherit;
+  color: #222;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.sf-input:focus,
+.sf-field input:focus,
+.sf-field select:focus,
+.sf-field textarea:focus {
+  border-color: var(--maroon);
+  box-shadow: 0 0 0 3px #80000014;
+}
+
+.sf-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.sf-form-grid .full {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Buttons ---------- */
+
+.sf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border: 1px solid var(--maroon);
+  background: var(--maroon);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.15s;
+  white-space: nowrap;
+}
+
+.sf-btn:hover {
+  background: var(--dark-maroon);
+}
+
+.sf-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sf-btn.outline {
+  background: #fff;
+  color: var(--maroon);
+}
+
+.sf-btn.outline:hover {
+  background: #f8f0f0;
+}
+
+.sf-btn.gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--maroon);
+}
+
+.sf-btn.ghost {
+  background: none;
+  border-color: transparent;
+  color: var(--maroon);
+  padding: 8px 10px;
+}
+
+.sf-btn.danger {
+  background: #c0392b;
+  border-color: #c0392b;
+}
+
+.sf-btn.small {
+  padding: 7px 11px;
+  font-size: 11px;
+}
+
+/* ---------- Tabs ---------- */
+
+.sf-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid #e5e5e2;
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.sf-tabs button {
+  padding: 11px 16px;
+  margin-bottom: -2px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: #666;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sf-tabs button.active {
+  color: var(--maroon);
+  border-bottom-color: var(--maroon);
+}
+
+.sf-tabs .count {
+  margin-left: 6px;
+  padding: 1px 7px;
+  background: #f0f0f0;
+  color: #666;
+  font-size: 10px;
+}
+
+.sf-tabs button.active .count {
+  background: var(--maroon);
+  color: #fff;
+}
+
+/* ---------- Badges, chips, progress ---------- */
+
+.sf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.sf-badge.maroon { background: #f4ebeb; color: var(--maroon); }
+.sf-badge.green  { background: #e8f3ec; color: #22744a; }
+.sf-badge.gold   { background: #fbf3e0; color: #8a5d00; }
+.sf-badge.grey   { background: #f0f0f0; color: #555; }
+.sf-badge.blue   { background: #e7eef8; color: #2a5a9b; }
+
+.sf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.sf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid #e0e0e0;
+  background: #fafafa;
+  font-size: 11px;
+  color: #444;
+}
+
+.sf-chip.have    { border-color: #bfe0cc; background: #f2faf5; color: #1c5e3c; }
+.sf-chip.missing { border-color: #ecd0d0; background: #fdf6f6; color: var(--maroon); }
+
+.sf-chip button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.sf-progress {
+  height: 8px;
+  background: #eee;
+  overflow: hidden;
+}
+
+.sf-progress > div {
+  height: 100%;
+  background: var(--maroon);
+  transition: width 0.4s ease;
+}
+
+.sf-progress.gold > div  { background: var(--gold); }
+.sf-progress.green > div { background: #22744a; }
+
+/* Big ring-style number */
+.sf-score {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.sf-score-ring {
+  --p: 0;
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--maroon) calc(var(--p) * 1%), #eee 0);
+}
+
+.sf-score-ring span {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--maroon);
+}
+
+/* =====================================
+   JOBS
+===================================== */
+
+.job-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.job-search {
+  position: relative;
+}
+
+.job-search svg {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+}
+
+.job-search input {
+  padding-left: 34px;
+}
+
+.job-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.job-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e5e5e2;
+  border-left: 4px solid #e5e5e2;
+  transition: 0.15s;
+}
+
+.job-card:hover {
+  border-left-color: var(--maroon);
+  box-shadow: 0 4px 14px #0000000d;
+}
+
+.job-card h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.job-company {
+  font-size: 12px;
+  color: #666;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.job-company span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.job-desc {
+  margin: 0 0 12px;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.job-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 150px;
+}
+
+.job-match {
+  text-align: right;
+}
+
+.job-match strong {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 24px;
+  color: var(--maroon);
+}
+
+.job-match span {
+  font-size: 10px;
+  color: #888;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.job-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* =====================================
+   SKILL GAP
+===================================== */
+
+.role-picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.role-option {
+  padding: 14px;
+  border: 1px solid #e0e0e0;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.15s;
+}
+
+.role-option strong {
+  display: block;
+  font-size: 13px;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.role-option span {
+  font-size: 11px;
+  color: #888;
+  line-height: 1.5;
+}
+
+.role-option:hover {
+  border-color: var(--maroon);
+}
+
+.role-option.active {
+  border-color: var(--maroon);
+  background: #fbf5f5;
+  box-shadow: inset 4px 0 0 var(--maroon);
+}
+
+.plan-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.plan-item:last-child {
+  border-bottom: none;
+}
+
+.plan-step {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--maroon);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.plan-item strong {
+  font-size: 13px;
+}
+
+.plan-item a {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--maroon);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.plan-item a:hover {
+  text-decoration: underline;
+}
+
+/* =====================================
+   INTERVIEW
+===================================== */
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.topic-card {
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.topic-card strong {
+  display: block;
+  font-size: 12px;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.topic-card small {
+  display: block;
+  margin-top: 6px;
+  color: #888;
+  font-size: 10px;
+}
+
+.topic-card.active {
+  border-color: var(--maroon);
+  box-shadow: inset 0 -3px 0 var(--maroon);
+}
+
+.qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qa-item {
+  background: #fff;
+  border: 1px solid #e5e5e2;
+}
+
+.qa-item.done {
+  border-left: 4px solid #22744a;
+}
+
+.qa-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 16px;
+  border: none;
+  background: none;
+  text-align: left;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+  cursor: pointer;
+}
+
+.qa-question:hover {
+  color: var(--maroon);
+}
+
+.qa-question .chev {
+  margin-left: auto;
+  transition: transform 0.2s;
+  color: #999;
+  flex-shrink: 0;
+}
+
+.qa-item.open .qa-question .chev {
+  transform: rotate(180deg);
+}
+
+.qa-body {
+  padding: 0 16px 16px 16px;
+}
+
+.qa-answer {
+  padding: 14px;
+  background: #fafaf8;
+  border-left: 3px solid var(--gold);
+  font-size: 13px;
+  line-height: 1.7;
+  color: #444;
+  margin-bottom: 12px;
+}
+
+/* =====================================
+   APTITUDE
+===================================== */
+
+.apt-start {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.apt-test-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.apt-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: var(--maroon);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.apt-timer.low {
+  background: #c0392b;
+}
+
+.apt-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.apt-dots button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #ddd;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.apt-dots button.answered {
+  background: #f4ebeb;
+  border-color: #e0c4c4;
+  color: var(--maroon);
+}
+
+.apt-dots button.current {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: #fff;
+}
+
+.apt-question {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+  margin: 0 0 18px;
+}
+
+.apt-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.apt-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid #ddd;
+  background: #fff;
+  text-align: left;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.12s;
+}
+
+.apt-option:hover {
+  border-color: var(--maroon);
+}
+
+.apt-option .letter {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #f2f2f2;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.apt-option.selected {
+  border-color: var(--maroon);
+  background: #fbf5f5;
+}
+
+.apt-option.selected .letter {
+  background: var(--maroon);
+  color: #fff;
+}
+
+.apt-option.correct {
+  border-color: #22744a;
+  background: #f2faf5;
+}
+
+.apt-option.correct .letter {
+  background: #22744a;
+  color: #fff;
+}
+
+.apt-option.wrong {
+  border-color: #c0392b;
+  background: #fdf3f2;
+}
+
+.apt-option.wrong .letter {
+  background: #c0392b;
+  color: #fff;
+}
+
+.apt-review-item {
+  padding: 18px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.apt-review-item:last-child {
+  border-bottom: none;
+}
+
+.apt-explain {
+  padding: 11px 13px;
+  background: #fafaf8;
+  border-left: 3px solid var(--gold);
+  font-size: 12px;
+  line-height: 1.6;
+  color: #555;
+}
+
+.sf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.sf-table th {
+  text-align: left;
+  padding: 10px;
+  background: #fafaf8;
+  border-bottom: 2px solid #e5e5e2;
+  color: #555;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+}
+
+.sf-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid #eee;
+}
+
+/* =====================================
+   AI ASSISTANT
+===================================== */
+
+.chat-wrap {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 230px);
+  min-height: 460px;
+  background: #fff;
+  border: 1px solid #e5e5e2;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #fbfbfa;
+}
+
+.chat-msg {
+  display: flex;
+  gap: 10px;
+  max-width: 80%;
+}
+
+.chat-msg.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.chat-avatar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--maroon);
+  color: var(--gold);
+}
+
+.chat-msg.user .chat-avatar {
+  background: var(--gold);
+  color: var(--maroon);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.chat-bubble {
+  padding: 12px 15px;
+  background: #fff;
+  border: 1px solid #e5e5e2;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #333;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.chat-msg.user .chat-bubble {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: #fff;
+}
+
+.chat-bubble a {
+  color: var(--maroon);
+  font-weight: 700;
+}
+
+.chat-typing {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.chat-typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #bbb;
+  animation: sf-blink 1.2s infinite;
+}
+
+.chat-typing i:nth-child(2) { animation-delay: 0.2s; }
+.chat-typing i:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes sf-blink {
+  0%, 80%, 100% { opacity: 0.3; }
+  40% { opacity: 1; }
+}
+
+.chat-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 12px 16px 0;
+  border-top: 1px solid #eee;
+}
+
+.chat-quick button {
+  padding: 6px 11px;
+  border: 1px solid #e0c4c4;
+  background: #fbf5f5;
+  color: var(--maroon);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.chat-quick button:hover {
+  background: var(--maroon);
+  color: #fff;
+}
+
+.chat-input {
+  display: flex;
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.chat-input input {
+  flex: 1;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1100px) {
+  .topic-grid { grid-template-columns: repeat(3, 1fr); }
+  .role-picker { grid-template-columns: repeat(2, 1fr); }
+  .job-filters { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 760px) {
+  .sf-grid-2,
+  .sf-grid-3,
+  .sf-form-grid,
+  .apt-start,
+  .role-picker,
+  .job-filters { grid-template-columns: 1fr; }
+
+  .topic-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .job-card { grid-template-columns: 1fr; }
+  .job-side { align-items: flex-start; }
+  .job-match { text-align: left; }
+
+  .chat-msg { max-width: 95%; }
+  .sf-header-icon { display: none; }
+}
+
+/* Header text takes the free space, so buttons sit on the right */
+.sf-header > div:first-child {
+  flex: 1;
+}
+
+/* Compact options in the aptitude answer review */
+.apt-review-item .apt-options {
+  gap: 6px;
+}
+
+.apt-review-item .apt-option {
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.apt-review-item .apt-option .letter {
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+}

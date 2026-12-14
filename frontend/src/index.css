@@ -1088,3 +1088,259 @@ button {
     gap: 6px;
   }
 }
+
+/* ==========================================
+   FIXES: classes used in App.jsx that had no style
+========================================== */
+
+.app-container {
+  min-height: 100vh;
+  background: white;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.notification-dot {
+  position: absolute;
+}
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: none;
+  color: var(--maroon);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.text-button:hover {
+  text-decoration: underline;
+}
+
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 10px 18px;
+  border: 1px solid var(--maroon);
+  background: white;
+  color: var(--maroon);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.secondary-button:hover {
+  background: var(--maroon);
+  color: white;
+}
+
+.secondary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Preparation buttons are <button>, so reset browser button styles */
+button.prep-item {
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #e6e6e6;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button.prep-item:last-child {
+  border-bottom: none;
+}
+
+button.prep-item:hover strong {
+  color: var(--maroon);
+}
+
+.prep-icon.purple { background: #f3e8e8; color: var(--maroon); }
+.prep-icon.green  { background: #e8f3ec; color: #22744a; }
+.prep-icon.orange { background: #fbf3e0; color: #a06d00; }
+
+/* Bottom banner text + button */
+.banner-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin-bottom: 9px;
+}
+
+.bottom-banner h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 19px;
+  margin-bottom: 7px;
+}
+
+.banner-button {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 20px;
+  border: none;
+  background: var(--gold);
+  color: var(--maroon);
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.banner-button:hover {
+  filter: brightness(1.06);
+}
+
+/* Logout */
+.logout-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border: 1px solid #ffffff30;
+  background: transparent;
+  color: #f4dede;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  background: #ffffff15;
+  color: white;
+}
+
+/* Loading screen */
+.loading-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--maroon);
+  color: white;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+}
+
+.loading-content h2 {
+  font-family: 'Montserrat', sans-serif;
+  color: white;
+}
+
+.loading-content p {
+  color: #f0d8d8;
+  font-size: 12px;
+}
+
+/* Dark overlay behind the mobile sidebar */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: #00000055;
+  z-index: 90;
+}
+
+/* Dashboard: live checklist + job rows */
+.done-check {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: #22744a;
+}
+
+.check-item.done span {
+  color: #999;
+  text-decoration: line-through;
+}
+
+button.check-item {
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button.check-item:hover span {
+  color: var(--maroon);
+}
+
+.dash-job {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.dash-job:last-child {
+  border-bottom: none;
+}
+
+.dash-job div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dash-job strong {
+  font-size: 12px;
+  color: #333;
+}
+
+.dash-job span {
+  font-size: 10px;
+  color: #888;
+}
+
+.match-pill {
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.match-high { background: #e8f3ec; color: #22744a; }
+.match-mid  { background: #fbf3e0; color: #a06d00; }
+.match-low  { background: #f4ebeb; color: var(--maroon); }
+
+.stat-bar {
+  height: 5px;
+  margin-top: 10px;
+  background: #eee;
+}
+
+.stat-bar div {
+  height: 100%;
+  background: var(--maroon);
+  transition: width 0.4s;
+}
