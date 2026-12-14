@@ -1,9 +1,8 @@
-console.log("🔥 RESUME ROUTES FILE LOADED");
 const express = require("express");
 const router = express.Router();
 
 const multer = require("multer");
-const pdfParse = require("pdf-parse");
+const { PDFParse } = require("pdf-parse");
 
 const fs = require("fs");
 const path = require("path");
@@ -97,9 +96,17 @@ router.post(
         req.file.path
       );
 
-      const pdfData = await pdfParse(pdfBuffer);
-
-      const extractedText = pdfData.text.trim();
+      // pdf-parse v2: create a parser, read the text, then free memory
+      const parser = new PDFParse({ data: pdfBuffer });
+      let extractedText = "";
+      try {
+        const pdfData = await parser.getText();
+        extractedText = pdfData.text.trim();
+      } catch {
+        throw new Error("This file is not a readable PDF. Please upload a valid PDF resume.");
+      } finally {
+        await parser.destroy();
+      }
 
       if (extractedText.length < 30) {
         throw new Error(
@@ -161,7 +168,11 @@ router.post(
         fs.unlinkSync(req.file.path);
       }
 
-      return res.status(500).json({
+      const isUserError =
+        error.message.startsWith("This file is not") ||
+        error.message.startsWith("Could not extract");
+
+      return res.status(isUserError ? 400 : 500).json({
         success: false,
         message: error.message || "Resume analysis failed."
       });

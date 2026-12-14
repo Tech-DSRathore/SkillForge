@@ -1,5 +1,6 @@
 
-const API_BASE_URL = "http://localhost:5000";
+// Backend address: set VITE_API_URL in frontend/.env (defaults to local backend)
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const TOKEN_KEY = "skillforge_token";
 
@@ -26,7 +27,13 @@ const apiRequest = async (endpoint, options = {}) => {
     }
   );
 
-  const data = await response.json();
+  // Some errors (e.g. server crash) are not JSON, so read safely
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    data = { message: `Server error (${response.status})` };
+  }
 
   if (!response.ok) {
     throw new Error(data.message || "Request failed");
@@ -127,7 +134,7 @@ export const downloadResume = async (resumeId, fileName) => {
   const token = localStorage.getItem(TOKEN_KEY);
 
   const response = await fetch(
-    `${API_BASE_URL}/api/resumes/${resumeId}/download`,
+    `${API_BASE_URL}/api/resumes/download/${resumeId}`,
     {
       headers: {
         Authorization: `Bearer ${token}`

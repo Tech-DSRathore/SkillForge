@@ -10,7 +10,6 @@ import {
   Download,
   RefreshCw,
   Brain,
-  Target,
   Clock,
   X,
   FileCheck,
@@ -60,6 +59,8 @@ function ResumeAnalyzer() {
   };
 
   useEffect(() => {
+    // Load history once when the page opens
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchResumeHistory();
   }, []);
 

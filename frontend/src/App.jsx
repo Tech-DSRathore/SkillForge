@@ -567,7 +567,7 @@ function App() {
 
         if (!isStudentLoggedIn()) {
           setLoggedIn(false);
-          return;
+          return; // "finally" below still turns loading off
         }
 
         const response = await getStudentProfile();
@@ -584,6 +584,8 @@ function App() {
 
         console.error("Authentication error:", error);
 
+        // Token is expired or invalid: remove it so the login page shows cleanly
+        logoutStudent();
         setLoggedIn(false);
         setStudent(null);
 
@@ -675,7 +677,7 @@ function App() {
 
   if (!loggedIn) {
 
-    return <AuthPage onLogin={handleLogin} />;
+    return <AuthPage onLoginSuccess={handleLogin} />;
 
   }
 

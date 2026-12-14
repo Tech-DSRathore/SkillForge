@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api/resumes";
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/resumes`;
 
 // =====================================
 // COMMON API REQUEST
@@ -35,7 +35,7 @@ async function resumeRequest(endpoint, options = {}) {
 
   if (!response.ok) {
     throw new Error(
-      data.message || "Resume request failed."
+      data?.message || `Resume request failed (${response.status}).`
     );
   }
 

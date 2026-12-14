@@ -1,0 +1,17 @@
+# Dependencies (installed with npm install, never committed)
+node_modules/
+
+# Secrets
+.env
+.env.local
+
+# Uploaded resumes
+backend/uploads/
+
+# Build output
+dist/
+
+# OS / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json

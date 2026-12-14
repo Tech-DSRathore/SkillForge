@@ -16,7 +16,7 @@ function BackendStatus() {
         } else {
           setStatus("Backend Not Responding");
         }
-      } catch (err) {
+      } catch {
         setStatus("Connection Failed");
         setError("Please check whether your backend server is running.");
       }
