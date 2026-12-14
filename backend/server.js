@@ -33,22 +33,35 @@ app.get("/api/health", (req, res) => {
 
 // API Routes
 app.use("/api/auth", require("./routes/authRoutes"));
-
 app.use("/api/students", require("./routes/studentRoutes"));
-
+app.use("/api/jobs", require("./routes/jobRoutes"));
+app.use("/api/resumes", require("./routes/resumeRoutes"));
 app.use("/api/jobs", require("./routes/jobRoutes"));
 
-app.use("/api/resumes", require("./routes/resumeRoutes"));
+console.log("🔥 RESUME API MOUNTED");
+
+app.get("/api/resumes/test", (req, res) => {
+    res.json({
+        success: true,
+        message: "Resume routes are working!"
+    });
+});
 
 // Start server only after MongoDB connects
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
-    await connectDB();
+    try {
+        await connectDB();
 
-    app.listen(PORT, () => {
-        console.log(`SkillForge Backend running on port ${PORT}`);
-    });
+        app.listen(PORT, () => {
+            console.log(`SkillForge Backend running on port ${PORT}`);
+            console.log("Resume routes registered at /api/resumes");
+        });
+    } catch (error) {
+        console.error("Backend startup failed:", error);
+        process.exit(1);
+    }
 };
 
 startServer();
