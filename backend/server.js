@@ -3,14 +3,16 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
+const connectDB = require("./config/db");
+
 const app = express();
 
 // Middleware
 app.use(cors({
-    origin: "http://localhost:5173"
+    origin: process.env.CLIENT_URL || "http://localhost:5173"
 }));
 
-app.use(express.json());
+app.use(express.json({ limit: "10mb" }));
 
 // Home route
 app.get("/", (req, res) => {
@@ -20,7 +22,7 @@ app.get("/", (req, res) => {
     });
 });
 
-// Health check API
+// Health check
 app.get("/api/health", (req, res) => {
     res.status(200).json({
         success: true,
@@ -29,9 +31,24 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-// Start server
+// API Routes
+app.use("/api/auth", require("./routes/authRoutes"));
+
+app.use("/api/students", require("./routes/studentRoutes"));
+
+app.use("/api/jobs", require("./routes/jobRoutes"));
+
+app.use("/api/resumes", require("./routes/resumeRoutes"));
+
+// Start server only after MongoDB connects
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-    console.log(`SkillForge Backend running on port ${PORT}`);
-});
+const startServer = async () => {
+    await connectDB();
+
+    app.listen(PORT, () => {
+        console.log(`SkillForge Backend running on port ${PORT}`);
+    });
+};
+
+startServer();

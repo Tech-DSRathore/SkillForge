@@ -25,6 +25,7 @@ import {
   CircleHelp,
 } from "lucide-react";
 import "./index.css";
+import BackendStatus from "./BackendStatus";
 
 const navigation = [
   { name: "Dashboard", icon: LayoutDashboard },
@@ -70,6 +71,7 @@ function Sidebar({ active, setActive, open, setOpen }) {
                 <span className="new-tag">AI</span>
               )}
             </button>
+            
           );
         })}
       </nav>
@@ -97,6 +99,7 @@ function Sidebar({ active, setActive, open, setOpen }) {
             <span>Engineering Student</span>
           </div>
           <ChevronDown size={17} />
+          <BackendStatus />
         </div>
       </div>
     </aside>
